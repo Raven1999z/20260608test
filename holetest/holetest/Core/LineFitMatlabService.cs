@@ -22,6 +22,7 @@ namespace holetest.Core
         public double? XDeviation { get; set; }
         public double? YDeviation { get; set; }
         public double? ZDeviation { get; set; }
+        public double[] TrueHoleCenter { get; set; }
     }
 
     /// <summary>
@@ -67,6 +68,11 @@ namespace holetest.Core
         public LineFitResult CalcDeviation(double[,] data, double[] targetPoint, LineFitConfig config)
         {
             return InvokeBridge("deviation", data, config, targetPoint);
+        }
+
+        public LineFitResult CalcDeviationTrueOffset(double[,] data, double[] targetPoint, LineFitConfig config)
+        {
+            return InvokeBridge("deviation_true_offset", data, config, targetPoint);
         }
 
         private static string MapCenterAlgorithm(CenterFitAlgorithm algorithm)
@@ -242,6 +248,11 @@ namespace holetest.Core
             AppendField(sb, "yTolerance", config.YTolerance);
             AppendField(sb, "kStep", config.KStep);
             AppendField(sb, "axisYExtendAfterTarget", config.AxisYExtendAfterTarget);
+            AppendField(sb, "trueHoleOffsetX", config.TrueHoleOffsetX);
+            AppendField(sb, "trueHoleOffsetY", config.TrueHoleOffsetY);
+            AppendField(sb, "trueHoleOffsetZ", config.TrueHoleOffsetZ);
+            AppendField(sb, "trueHoleRotZDeg", config.TrueHoleRotZDeg);
+            AppendField(sb, "trueHoleRotXDeg", config.TrueHoleRotXDeg);
             if (config.AxisLimits != null && config.AxisLimits.Length == 6)
             {
                 sb.Append(",\"axisLimits\":[");
@@ -300,6 +311,13 @@ namespace holetest.Core
             if (TryReadDouble(json, "xDeviation", out double x)) result.XDeviation = x;
             if (TryReadDouble(json, "yDeviation", out double y)) result.YDeviation = y;
             if (TryReadDouble(json, "zDeviation", out double z)) result.ZDeviation = z;
+
+            double[] trueHoleCenter = ReadArray3(json, "trueHoleCenter");
+            if (trueHoleCenter != null)
+            {
+                result.TrueHoleCenter = trueHoleCenter;
+            }
+
             return result;
         }
 

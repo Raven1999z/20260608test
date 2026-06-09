@@ -41,6 +41,7 @@ namespace LineFitBridge
                             resultJson = RunCenter(calculator.calcCenterBianThreshold(mwData, mwConfig));
                             break;
                         case "deviation":
+                        case "deviation_true_offset":
                             if (args.Length < 7)
                             {
                                 throw new InvalidOperationException("偏差计算需要 targetPoint 三个坐标参数");
@@ -54,8 +55,16 @@ namespace LineFitBridge
                             };
                             using (MWNumericArray mwTarget = new MWNumericArray(target))
                             {
-                                MWArray[] outputs = calculator.calcDeviationBian(3, mwData, mwTarget, mwConfig);
-                                resultJson = RunDeviation(outputs);
+                                if (operation == "deviation_true_offset")
+                                {
+                                    MWArray[] outputs = calculator.calcDeviationBianTrueOffset(4, mwData, mwTarget, mwConfig);
+                                    resultJson = RunTrueOffsetDeviation(outputs);
+                                }
+                                else
+                                {
+                                    MWArray[] outputs = calculator.calcDeviationBian(3, mwData, mwTarget, mwConfig);
+                                    resultJson = RunDeviation(outputs);
+                                }
                             }
                             break;
                         default:
@@ -93,6 +102,21 @@ namespace LineFitBridge
                    ",\"zDeviation\":" + z.ToString(CultureInfo.InvariantCulture) + "}";
         }
 
+        private static string RunTrueOffsetDeviation(MWArray[] outputs)
+        {
+            double x = ReadScalar(outputs[0]);
+            double y = ReadScalar(outputs[1]);
+            double z = ReadScalar(outputs[2]);
+            double[,] trueCenter = (double[,])((MWNumericArray)outputs[3]).ToArray();
+            return "{\"success\":true,\"xDeviation\":" + x.ToString(CultureInfo.InvariantCulture) +
+                   ",\"yDeviation\":" + y.ToString(CultureInfo.InvariantCulture) +
+                   ",\"zDeviation\":" + z.ToString(CultureInfo.InvariantCulture) +
+                   ",\"trueHoleCenter\":[" +
+                   trueCenter[0, 0].ToString(CultureInfo.InvariantCulture) + "," +
+                   trueCenter[0, 1].ToString(CultureInfo.InvariantCulture) + "," +
+                   trueCenter[0, 2].ToString(CultureInfo.InvariantCulture) + "]}";
+        }
+
         private static double ReadScalar(MWArray value)
         {
             double[,] arr = (double[,])((MWNumericArray)value).ToArray();
@@ -118,6 +142,11 @@ namespace LineFitBridge
         public double KStep { get; set; } = 0.00001;
         public double[] AxisLimits { get; set; }
         public double AxisYExtendAfterTarget { get; set; } = 100;
+        public double TrueHoleOffsetX { get; set; } = 0.2;
+        public double TrueHoleOffsetY { get; set; } = 1.52;
+        public double TrueHoleOffsetZ { get; set; } = 0.53;
+        public double TrueHoleRotZDeg { get; set; } = -0.15;
+        public double TrueHoleRotXDeg { get; set; } = 0.05;
 
         public MWStructArray ToMwStruct()
         {
@@ -126,7 +155,8 @@ namespace LineFitBridge
                 "invalidCol4Min", "invalidCol4Max", "useHalfData", "roundDigits", "showFigure",
                 "zFilterMin", "xSplitThreshold", "nPointsLeft", "nPointsRight",
                 "deviationThreshold", "extendFactor", "extendStartK", "yTolerance", "kStep",
-                "axisYExtendAfterTarget", "axisLimits"
+                "axisYExtendAfterTarget", "trueHoleOffsetX", "trueHoleOffsetY", "trueHoleOffsetZ",
+                "trueHoleRotZDeg", "trueHoleRotXDeg", "axisLimits"
             };
 
             MWStructArray config = new MWStructArray(1, 1, fields);
@@ -145,6 +175,11 @@ namespace LineFitBridge
             config["yTolerance", 1] = new MWNumericArray(YTolerance);
             config["kStep", 1] = new MWNumericArray(KStep);
             config["axisYExtendAfterTarget", 1] = new MWNumericArray(AxisYExtendAfterTarget);
+            config["trueHoleOffsetX", 1] = new MWNumericArray(TrueHoleOffsetX);
+            config["trueHoleOffsetY", 1] = new MWNumericArray(TrueHoleOffsetY);
+            config["trueHoleOffsetZ", 1] = new MWNumericArray(TrueHoleOffsetZ);
+            config["trueHoleRotZDeg", 1] = new MWNumericArray(TrueHoleRotZDeg);
+            config["trueHoleRotXDeg", 1] = new MWNumericArray(TrueHoleRotXDeg);
             if (AxisLimits != null && AxisLimits.Length == 6)
             {
                 config["axisLimits", 1] = new MWNumericArray(AxisLimits);
@@ -207,6 +242,11 @@ namespace LineFitBridge
             config.YTolerance = ReadDouble(json, "yTolerance", config.YTolerance);
             config.KStep = ReadDouble(json, "kStep", config.KStep);
             config.AxisYExtendAfterTarget = ReadDouble(json, "axisYExtendAfterTarget", config.AxisYExtendAfterTarget);
+            config.TrueHoleOffsetX = ReadDouble(json, "trueHoleOffsetX", config.TrueHoleOffsetX);
+            config.TrueHoleOffsetY = ReadDouble(json, "trueHoleOffsetY", config.TrueHoleOffsetY);
+            config.TrueHoleOffsetZ = ReadDouble(json, "trueHoleOffsetZ", config.TrueHoleOffsetZ);
+            config.TrueHoleRotZDeg = ReadDouble(json, "trueHoleRotZDeg", config.TrueHoleRotZDeg);
+            config.TrueHoleRotXDeg = ReadDouble(json, "trueHoleRotXDeg", config.TrueHoleRotXDeg);
             config.AxisLimits = ReadDoubleArray(json, "axisLimits");
             return config;
         }
