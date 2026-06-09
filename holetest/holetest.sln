@@ -1,20 +1,39 @@
-﻿
+
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.13.35931.197
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "holetest", "holetest\holetest.csproj", "{616F83F7-7B53-4339-AB7B-12148007C5CD}"
+	ProjectSection(ProjectDependencies) = postProject
+		{A8E2F4B1-5C3D-4E9A-9F21-2D6B8C7E1A40} = {A8E2F4B1-5C3D-4E9A-9F21-2D6B8C7E1A40}
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LineFitBridge", "..\LineFitBridge\LineFitBridge.csproj", "{A8E2F4B1-5C3D-4E9A-9F21-2D6B8C7E1A40}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
 		Debug|x86 = Debug|x86
+		Release|x64 = Release|x64
 		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{616F83F7-7B53-4339-AB7B-12148007C5CD}.Debug|x64.ActiveCfg = Debug|x86
+		{616F83F7-7B53-4339-AB7B-12148007C5CD}.Debug|x64.Build.0 = Debug|x86
 		{616F83F7-7B53-4339-AB7B-12148007C5CD}.Debug|x86.ActiveCfg = Debug|x86
 		{616F83F7-7B53-4339-AB7B-12148007C5CD}.Debug|x86.Build.0 = Debug|x86
+		{616F83F7-7B53-4339-AB7B-12148007C5CD}.Release|x64.ActiveCfg = Release|x86
+		{616F83F7-7B53-4339-AB7B-12148007C5CD}.Release|x64.Build.0 = Release|x86
 		{616F83F7-7B53-4339-AB7B-12148007C5CD}.Release|x86.ActiveCfg = Release|x86
 		{616F83F7-7B53-4339-AB7B-12148007C5CD}.Release|x86.Build.0 = Release|x86
+		{A8E2F4B1-5C3D-4E9A-9F21-2D6B8C7E1A40}.Debug|x64.ActiveCfg = Debug|x64
+		{A8E2F4B1-5C3D-4E9A-9F21-2D6B8C7E1A40}.Debug|x64.Build.0 = Debug|x64
+		{A8E2F4B1-5C3D-4E9A-9F21-2D6B8C7E1A40}.Debug|x86.ActiveCfg = Debug|x64
+		{A8E2F4B1-5C3D-4E9A-9F21-2D6B8C7E1A40}.Debug|x86.Build.0 = Debug|x64
+		{A8E2F4B1-5C3D-4E9A-9F21-2D6B8C7E1A40}.Release|x64.ActiveCfg = Release|x64
+		{A8E2F4B1-5C3D-4E9A-9F21-2D6B8C7E1A40}.Release|x64.Build.0 = Release|x64
+		{A8E2F4B1-5C3D-4E9A-9F21-2D6B8C7E1A40}.Release|x86.ActiveCfg = Release|x64
+		{A8E2F4B1-5C3D-4E9A-9F21-2D6B8C7E1A40}.Release|x86.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

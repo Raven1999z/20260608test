@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -42,6 +42,7 @@ namespace holetest
             _system.Initialize();
             UpdateConnectionButtons();
             ResetKeyenceDisplay();
+            InitializeFittingTab();
             AppendLog("测量系统已启动");
         }
 
@@ -285,6 +286,7 @@ namespace holetest
                     return;
 
                 File.WriteAllText(dialog.FileName, BuildCsv(_results), Encoding.UTF8);
+                RememberExportedCsv(dialog.FileName);
                 AppendLog("数据已导出: " + dialog.FileName);
             }
         }

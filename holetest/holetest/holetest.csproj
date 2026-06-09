@@ -50,7 +50,10 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Core\LineFitCsvLoader.cs" />
+    <Compile Include="Core\LineFitMatlabService.cs" />
     <Compile Include="Core\MeasurementSystemController.cs" />
+    <Compile Include="Core\Models\LineFitConfig.cs" />
     <Compile Include="Core\Models\MeasurementPoint.cs" />
     <Compile Include="Core\Models\ScanParameters.cs" />
     <Compile Include="Core\Models\SystemConfig.cs" />
@@ -60,6 +63,10 @@
     <Compile Include="Devices\Keyence\NativeMethods.cs" />
     <Compile Include="Devices\Keyence\PinnedObject.cs" />
     <Compile Include="Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.Fitting.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Form1.Designer.cs">
@@ -94,9 +101,6 @@
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
-    <PostBuildEvent>set KEYENCE_DLL_DIR=$(SolutionDir)..\..\CL-NavigatorN_1_7_0_0\lib\x86
-if exist "%25KEYENCE_DLL_DIR%25" copy /B /Y "%25KEYENCE_DLL_DIR%25\*.dll" "$(TargetDir)"
-set ACS_DLL_DIR=$(SolutionDir)..\..\SPiiPlus .NET Library
-if exist "%25ACS_DLL_DIR%25\ACS.SPiiPlusNET.dll" copy /B /Y "%25ACS_DLL_DIR%25\ACS.SPiiPlusNET.dll" "$(TargetDir)"</PostBuildEvent>
+    <PostBuildEvent>call "$(ProjectDir)postbuild_copy.cmd" "$(SolutionDir)" "$(ConfigurationName)" "$(TargetDir)"</PostBuildEvent>
   </PropertyGroup>
 </Project>
